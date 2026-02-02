@@ -184,3 +184,7 @@ pytest tests/ -v --cov=mcp_agent --cov-report=term-missing
 ## License
 
 MIT
+
+## Author
+
+tealamenta. - AI/ML Engineer
