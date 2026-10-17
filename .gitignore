@@ -1,10 +1,29 @@
+# Python
 __pycache__/
 *.py[cod]
 *.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# Tooling
 .pytest_cache/
+.ruff_cache/
 .coverage
-logs/*.log
-metrics/*.json
+htmlcov/
+.mypy_cache/
+
+# Environment / secrets
+.env
+
+# Generated at runtime
+logs/
+metrics/
 data/chroma/
-data/database/*.db
+data/database/
+
+# OS / IDE
 .DS_Store
+.idea/
+.vscode/

@@ -1,7 +1,7 @@
-.PHONY: install seed index test lint demo api docker-build docker-run clean
+.PHONY: install seed index setup test test-unit lint demo api docker-build docker-run clean
 
 install:
-	pip install -r requirements.txt
+	pip install -e ".[dev]"
 
 seed:
 	python run.py seed
@@ -11,11 +11,16 @@ index:
 
 setup: seed index
 
+# Unit tests only (no chromadb / network needed)
+test-unit:
+	pytest tests/ -v -m "not integration" --cov=mcp_agent --cov-report=term-missing
+
+# All tests, including the integration test (downloads the embedding model)
 test:
-	pytest tests/ -v --cov=src --cov-report=term-missing
+	pytest tests/ -v --cov=mcp_agent --cov-report=term-missing
 
 lint:
-	ruff check src/
+	ruff check .
 
 demo:
 	python run.py demo
@@ -27,8 +32,8 @@ docker-build:
 	docker build -t mcp-customer-support-agent .
 
 docker-run:
-	docker-compose up
+	docker compose up
 
 clean:
 	find . -type d -name "__pycache__" -exec rm -rf {} +
-	rm -rf .pytest_cache .coverage logs/* metrics/*
+	rm -rf .pytest_cache .ruff_cache .coverage logs/*.log metrics/*.json

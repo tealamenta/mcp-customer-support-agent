@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      # Unit tests mock chromadb / sentence-transformers, so only the light
+      # dependencies are installed here (no model download in CI).
+      - name: Install dependencies
+        run: |
+          pip install "sqlalchemy>=2.0,<3" "fastapi>=0.100,<1" "uvicorn>=0.23,<1" "pydantic>=2,<3" \
+                      "pytest>=7.4,<10" "pytest-cov>=4.1,<8" "httpx>=0.24,<1" "ruff>=0.4,<1"
+
+      - name: Lint
+        run: ruff check .
+
+      - name: Unit tests
+        run: pytest tests/ -v -m "not integration" --cov=mcp_agent --cov-report=term-missing --cov-fail-under=80

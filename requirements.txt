@@ -1,28 +1,14 @@
-# MCP
-mcp>=1.0.0
-fastmcp>=0.1.0
-
-# LLM
-torch>=2.0.0
-transformers>=4.36.0
-ollama>=0.1.0
+# Runtime dependencies (mirrors [project.dependencies] in pyproject.toml).
+# For development: pip install -e ".[dev]"
 
 # RAG
-chromadb>=0.4.0
-sentence-transformers>=2.2.0
+chromadb>=0.4.0,<2
+sentence-transformers>=2.2.0,<6
 
 # API
-fastapi>=0.100.0
-uvicorn>=0.23.0
+fastapi>=0.100.0,<1
+uvicorn>=0.23.0,<1
+pydantic>=2.0.0,<3
 
 # Database
-sqlalchemy>=2.0.0
-
-# Utils
-pydantic>=2.0.0
-python-dotenv>=1.0.0
-
-# Testing
-pytest>=7.4.0
-pytest-cov>=4.1.0
-pytest-asyncio>=0.21.0
+sqlalchemy>=2.0.0,<3
